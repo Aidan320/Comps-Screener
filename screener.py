@@ -1,6 +1,5 @@
-
 import pandas as pd
-from company import Company, Bank, TechCompany, Industrial
+from company import Bank, TechCompany, Industrial
 
 SECTOR_CLASSES = {
     "Bank": Bank,
@@ -41,9 +40,14 @@ class Screener:
 
         return results
 
-    def rank(self, highest_first=False):
-        # Company.__lt__ handles valuation comparisons
-        return sorted(self.companies, reverse=highest_first)
+    def rank(self, highest_first=False, sector=None):
+        # Multiples are only comparable within one sector, so rank one sector if given.
+        # Company.__lt__ handles valuation comparisons.
+        if sector is None:
+            companies = self.companies
+        else:
+            companies = self.by_sector(sector)
+        return sorted(companies, reverse=highest_first)
 
     def to_dataframe(self):
         rows = []
