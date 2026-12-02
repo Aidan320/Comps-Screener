@@ -18,7 +18,7 @@ A Python app for BTE 320 (pair-programming capstone) that:
 4. Ranks, filters, and looks up companies through a text menu.
 5. Ends with a pandas report (summary stats, charts, exported CSV).
 
-**Team:** Partner A = Aidan Lal · Partner B = `<partner name>`
+**Team:** Partner A = Aidan Lal · Partner B = Gus
 **Presentation:** final exam date, 5 minutes max, pitch style.
 
 ---
@@ -75,7 +75,13 @@ ticker,revenue_mm,ebitda_mm,net_debt_mm,book_value_mm
 ```
 - All dollar values in millions of USD
 - Blanks are expected (banks have no EBITDA; tech/industrial don't need book value)
-- Include 2–3 deliberately bad rows (negative price, missing required value, text in a number column) to test error handling
+- Rows `BAD1`–`BAD3` are deliberately bad (negative price, `N/A` price, missing EBITDA) to test error handling. Note: pandas turns `N/A` into a blank (NaN) automatically, so `BAD2` is rejected as a missing price.
+
+### Data sources
+- All figures from stockanalysis.com, collected Dec 2, 2026. Full list with each company's source page and price date: `data/SOURCES.md`.
+- Price, shares, EBITDA, net debt (debt − cash): each company's Statistics page. Price dates range Oct 23 – Nov 27, 2026 (some pages were cached).
+- Bank book value = book value per share × shares outstanding.
+- Revenue and revenue growth: TTM column of each company's Financials page.
 
 ### Classes (`company.py`)
 
@@ -134,7 +140,7 @@ Invalid input → print a message and show the menu again (never crash).
 ```python
 %cd /content
 !rm -rf comps-screener
-!git clone https://github.com/<username>/comps-screener.git
+!git clone https://github.com/Aidan320/comps-screener.git
 %cd /content/comps-screener
 ```
 If you re-clone after already importing, do *Runtime → Restart session* and run it again.
