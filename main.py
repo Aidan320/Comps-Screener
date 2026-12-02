@@ -58,7 +58,7 @@ def export_report(screener):
     """Option 4: save every company to a CSV file."""
     file_name = "screen_results.csv"
     try:
-        screener.to_dataframe().to_csv(file_name, index=False)
+        screener.to_dataframe().round(2).to_csv(file_name, index=False)
         print(f"Saved {len(screener)} companies to {file_name}")
     except OSError as error:
         print("Could not save the file:", error)
